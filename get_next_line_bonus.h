@@ -18,7 +18,7 @@
 
 typedef struct s_list{
 	int	fd;
-	char	*strash;
+	char	*reste;
 	struct s_list	*next;
 } t_list 
 
