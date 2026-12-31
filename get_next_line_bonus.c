@@ -6,7 +6,7 @@
 /*   By: dtraore <dtraore@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 01:50:36 by dtraore           #+#    #+#             */
-/*   Updated: 2026/12/31 00:29:37 by dtraore          ###   ########.fr       */
+/*   Updated: 2026/12/31 14:30:39 by dtraore          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ char	*ft_read(int fd, t_gnl **curr, t_gnl **head)
 		(*curr)->reste = ft_strjoin((*curr)->reste, buff);
 		free(line);
 	}
-	free(buff);
+	free(buff); // on met free buf ici , car cela est tres important , si buff est alloue ,  mais que on a pas pu lire n == 0
 	line = ft_check(curr);
 	if (!line && (*curr)->reste && *((*curr)->reste))
 		line = ft_strjoin((*curr)->reste, "");

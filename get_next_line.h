@@ -6,7 +6,7 @@
 /*   By: dtraore <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 21:25:55 by dtraore           #+#    #+#             */
-/*   Updated: 2026/11/11 21:17:12 by dtraore          ###   ########.fr       */
+/*   Updated: 2026/12/31 15:08:28 by dtraore          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@
 
 char	*get_next_line(int fd);
 char	*ft_strjoin(char const *s1, char const *s2);
-char	*ft_strdup(const char *s);
 char	*ft_strchr(const char *s, int c);
 
 #endif

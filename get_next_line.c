@@ -6,7 +6,7 @@
 /*   By: dtraore <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 21:00:04 by dtraore           #+#    #+#             */
-/*   Updated: 2026/11/21 00:39:17 by dtraore          ###   ########.fr       */
+/*   Updated: 2026/12/31 16:07:22 by dtraore          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,40 +16,29 @@ char	*ft_check(char **strash)
 {
 	char	*new_line;
 	int		count;
-	char	*post;
+	char	*pos;
 	char	*tmp;
 
-	count = 0;
-	if (!*strash || !**strash)
+	pos = ft_strchr(*strash, '\n');
+	if (!pos)
+		return (NULL);	//// 0   1  2    3   4  5  6  7        
+	count = pos - (*strash); /// [a][b][c]['\n'][d][o][u][p] -> count = 3 - 0 = 3 + 1('\n') + 1('\0')
+	new_line = malloc(sizeof(count + 2));
+	if (!new_line)
 		return (NULL);
-	post = ft_strchr(*strash, '\n');
-	if (post != NULL)
-	{
-		while ((*strash)[count] != '\n')
-			count++;
-		new_line = malloc(count + 2);
-		if (!new_line)
-			return (NULL);
-		count = 0;
-		while ((*strash)[count] != '\n')
-		{
-			new_line[count] = (*strash)[count];
-			count++;
-		}
-		new_line[count] = '\n';
-		new_line[count + 1] = '\0';
-		tmp = *strash;
-		*strash = ft_strdup(post + 1);
-		free(tmp);
-		return (new_line);
-	}
-	return (NULL);
+	new_line[count] = '\n';
+	new_line[count + 1] = '\0';
+	while (count-- > 0)
+		new_line[count] = (*strash)[count];
+	tmp = (*strash);
+	(*strash) = ft_strjoin(pos + 1, "");
+	free(tmp);
+	return (new_line);
 }
 
 char	*ft_read(int fd, char **strash)
 {
 	ssize_t	n_read;
-	char	*tmp;
 	char	*buff;
 	char	*line;
 
@@ -57,39 +46,21 @@ char	*ft_read(int fd, char **strash)
 	if (!buff)
 		return (NULL);
 	n_read = 1;
-	while (n_read > 0)
+	while (n_read > 0 && !ft_strchr(*strash, '\n'))
 	{
-		line = ft_check(strash);
-		if (line != NULL)
-		{
-			free(buff);
-			return (line);
-		}
 		n_read = read(fd, buff, BUFFER_SIZE);
-		if (n_read == -1)
-		{
-			free(buff);
-			return (NULL);
-		}
+		if (n_read < 0)
+			return (free(buff), NULL);
 		buff[n_read] = '\0';
-		if (n_read > 0)
-		{
-			tmp = *strash;
-			*strash = ft_strjoin(*strash, buff);
-			free(tmp);
-		}
+		line = (*strash);
+ 		(*strash) = ft_strjoin(*strash, buff);
+		free(line);
 	}
 	free(buff);
-	if (*strash && **strash != '\0')
-	{
-		line = ft_strdup(*strash);
-		free(*strash);
-		*strash = NULL;
-		return (line);
-	}
-	free(*strash);
-	*strash = NULL;
-	return (NULL);
+	line = ft_check(strash);
+	if (!line && (*strash) && *(*strash))
+		line = ft_strjoin((*strash), "");
+	return (line);
 }
 
 char	*get_next_line(int fd)
@@ -101,12 +72,12 @@ char	*get_next_line(int fd)
 		return (NULL);
 	if (!strash)
 	{
-		strash = ft_strdup("");
+		strash = ft_strjoin("", "");
 		if (!strash)
 			return (NULL);
 	}
 	line = ft_read(fd, &strash);
-	if (!line && strash)
+	if ((!line && strash) || !*(strash))
 	{
 		free(strash);
 		strash = NULL;
