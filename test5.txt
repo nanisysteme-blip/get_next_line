@@ -1,0 +1,2 @@
+F5 - ligne tres longue pour tester plusieurs tours de BUFFER_SIZE avec read() et ft_strjoin()
+F5 - derniere ligne
