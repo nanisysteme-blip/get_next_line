@@ -6,7 +6,7 @@
 /*   By: dtraore <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 20:25:07 by dtraore           #+#    #+#             */
-/*   Updated: 2026/12/31 15:08:45 by dtraore          ###   ########.fr       */
+/*   Updated: 2027/01/01 19:13:02 by dtraore          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static int	ft_strlen(const char *s)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
 	while (s[i])
@@ -24,7 +24,7 @@ static int	ft_strlen(const char *s)
 
 char	*ft_strchr(const char *s, int c)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
 	while (s[i])

@@ -6,7 +6,7 @@
 /*   By: dtraore <dtraore@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 22:38:40 by dtraore           #+#    #+#             */
-/*   Updated: 2026/12/31 00:04:14 by dtraore          ###   ########.fr       */
+/*   Updated: 2027/01/01 19:36:47 by dtraore          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,4 +83,13 @@ char	*ft_strchr(const char *s, int c)
 	if (s[i] == (char)c)
 		return ((char *)(s + i));
 	return (NULL);
+}
+
+char	*last_mov(
+{
+	if (!line && (*curr)->reste && *((*curr)->reste))
+		line = ft_strjoin((*curr)->reste, "");
+	if (!line || !ft_strchr(line, '\n'))
+		return (ft_gnlclear(head, *curr), line);
+	return (line);
 }

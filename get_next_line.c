@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dtraore <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: dtraore <dtraore@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/11 21:00:04 by dtraore           #+#    #+#             */
-/*   Updated: 2026/12/31 16:07:22 by dtraore          ###   ########.fr       */
+/*   Created: 2027/01/01 16:33:03 by dtraore           #+#    #+#             */
+/*   Updated: 2027/01/01 19:12:05 by dtraore          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,14 @@
 
 char	*last_mov(char *line, char **strash)
 {
+	if (!strash || !*strash)
+		return (NULL);
 	if (!line)
 	{
 		line = ft_strjoin(*strash, "");
 		free(*strash);
 		*strash = NULL;
-		if (!*line)
+		if (!line || !*line)
 		{
 			free(line);
 			return (NULL);
@@ -27,10 +29,11 @@ char	*last_mov(char *line, char **strash)
 	}
 	return (line);
 }
+
 char	*ft_check(char **strash)
 {
 	char	*new_line;
-	int		count;
+	size_t	count;
 	char	*pos;
 	char	*tmp;
 
@@ -48,6 +51,8 @@ char	*ft_check(char **strash)
 	tmp = (*strash);
 	(*strash) = ft_strjoin(pos + 1, "");
 	free(tmp);
+	if (!*strash)
+		return (free(new_line), NULL);
 	return (new_line);
 }
 
@@ -65,15 +70,13 @@ char	*ft_read(int fd, char **strash)
 	{
 		n_read = read(fd, buff, BUFFER_SIZE);
 		if (n_read < 0)
-		{
-			free(*strash);
-			*strash = NULL;
-			return (free(buff), NULL);
-		}
+			return (free(buff), free(*strash), *strash = NULL, NULL);
 		buff[n_read] = '\0';
 		line = (*strash);
 		(*strash) = ft_strjoin(*strash, buff);
 		free(line);
+		if (!*strash)
+			return (free(buff), NULL);
 	}
 	free(buff);
 	line = ft_check(strash);

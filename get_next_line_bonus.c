@@ -6,7 +6,7 @@
 /*   By: dtraore <dtraore@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 01:50:36 by dtraore           #+#    #+#             */
-/*   Updated: 2026/12/31 14:30:39 by dtraore          ###   ########.fr       */
+/*   Updated: 2027/01/01 19:37:22 by dtraore          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ char	*ft_read(int fd, t_gnl **curr, t_gnl **head)
 	char	*buff;
 	char	*line;
 
-	buff = malloc(BUFFER_SIZE + 1);
+	buff = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buff)
 		return (NULL);
 	n_read = 1;
@@ -52,19 +52,17 @@ char	*ft_read(int fd, t_gnl **curr, t_gnl **head)
 	{
 		n_read = read(fd, buff, BUFFER_SIZE);
 		if (n_read < 0)
-			return (free(buff), NULL);
+			return (free(buff), ft_gnlclear(head, *curr), NULL);
 		buff[n_read] = '\0';
 		line = (*curr)->reste;
 		(*curr)->reste = ft_strjoin((*curr)->reste, buff);
 		free(line);
+		if (!(*curr)->reste)
+			return (ft_gnlclear(head, *curr), free(buff), NULL);	
 	}
 	free(buff);
 	line = ft_check(curr);
-	if (!line && (*curr)->reste && *((*curr)->reste))
-		line = ft_strjoin((*curr)->reste, "");
-	if (!line || !ft_strchr(line, '\n'))
-		return (ft_gnlclear(head, *curr), line);
-	return (line);
+	return (ft_last_mov(curr, line);
 }
 
 t_gnl	*ft_initiate(int fd, t_gnl **head)
